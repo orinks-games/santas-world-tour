@@ -1,0 +1,26 @@
+The pinned Rust packages below reference licenses in their upstream workspaces.
+The following notices come from those workspaces at the respective crate revisions.
+
+vorbis_rs 0.5.6, aotuv_lancer_vorbis_sys 0.1.6 and ogg_next_sys 0.1.5
+vorbis.txt
+https://github.com/ComunidadAylas/vorbis-rs/blob/6934784e7188e98dd053370c79604c72b201e97a/LICENSE
+
+prism-sys and prismer 0.1.6
+prismer.txt
+https://github.com/accessware/prismer/blob/1646d0473fe496a496f6954ce729006d1fde170d/LICENSE
+
+kira 0.12.5
+kira.txt
+https://github.com/tesselode/kira/blob/74b3ef0fd8bd15f90e3b469208ee741f04374a62/LICENSE-MIT
+
+rustfst 1.3.1
+rustfst.txt
+https://github.com/garvys-org/rustfst/blob/8e1391df1ef3dfb85e309dd4ee8af45251d28c9f/LICENSE-MIT
+
+dasp_sample 0.11.0
+dasp.txt
+https://github.com/RustAudio/dasp/blob/97c3bb9b2363c0b46ac1633858bf1054fd02a980/LICENSE-MIT
+
+defmt-parser 1.0.0
+defmt.txt
+https://github.com/knurling-rs/defmt/blob/4a8cdb44891ed57b8ff5a023b6bec7137c48708f/LICENSE-MIT

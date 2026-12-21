@@ -1,0 +1,16 @@
+/target/
+/dist/
+*.log
+/voices/
+/performances/
+/station/
+**/__pycache__/
+
+# Local source build audio inputs. These are not public build artifacts.
+/sounds/*.ogg
+/desk/*.wav
+/pip/*.wav
+/open-audio/
+/BUILD.txt
+/Start here.txt
+/notices/

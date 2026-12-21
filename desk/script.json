@@ -1,0 +1,320 @@
+[
+  {
+    "name": "QUIP",
+    "voice": "bm_fable",
+    "rate": 1.0,
+    "words": "Grandma, the press would like to know why Santa's on a motorbike."
+  },
+  {
+    "name": "BRAKES",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Because it's got brakes."
+  },
+  {
+    "name": "NEXT",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Next question."
+  },
+  {
+    "name": "ALASKA",
+    "voice": "bm_fable",
+    "rate": 1.0,
+    "words": "Last year the officers in Alaska asked for a brake light on the sleigh. Try the lever, Santa."
+  },
+  {
+    "name": "ROOF",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Lovely. I can see it from my roof. The reindeer that ran me down last Christmas didn't even signal."
+  },
+  {
+    "name": "BUCKET",
+    "voice": "bm_fable",
+    "rate": 1.0,
+    "words": "Santa hired you to handle the press. What's the bucket of snowballs for?"
+  },
+  {
+    "name": "DEPARTMENT",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "That's a different department."
+  },
+  {
+    "name": "GATE",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "The Sydney paper wants a picture of Santa and his clever bell. Maia wrote the letter. She says we can use her name or just play the bell. What goes to air?"
+  },
+  {
+    "name": "CART",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Santa opens a post office, says the Sydney paper. Funny. I saw Maia hitch the cart and three streets fill it. Who gets the headline?"
+  },
+  {
+    "name": "FLY",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Santa saves ferry concert, says the Sydney paper. You gave June a lift. Who deserves the credit for getting that first note out?"
+  },
+  {
+    "name": "SING",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Sydney says Santa turned a ferry round with one note. I counted three, and a lot of people. Who deserves the credit?"
+  },
+  {
+    "name": "ID",
+    "voice": "bm_fable",
+    "rate": 1.0,
+    "words": "Channel three thousand. Eighty-seven point seven F M."
+  },
+  {
+    "name": "DESK",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Grandma's Parcel Desk."
+  },
+  {
+    "name": "UPDATE_FERRY",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Grandma's Parcel Desk. The biscuits made it across Istanbul on the ferry. A blanket kept the tray steady and the family got it ashore. I make a point of tucking in the biscuits before I put out the lights."
+  },
+  {
+    "name": "UPDATE_ROOF",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Grandma's Parcel Desk. In Nairobi, one lamp lit the kitchen and the roof. A mirror did the work and the aunties poured the tea. That's tonight's engineering report. The kettle had the final say."
+  },
+  {
+    "name": "UPDATE_MODEL",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Grandma's Parcel Desk. A family in Istanbul gave their aunt a little ferry in a biscuit tin. Santa found the right door and the ferry stayed upright. The biscuits, I notice, were all off duty."
+  },
+  {
+    "name": "UPDATE_CARD",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Grandma's Parcel Desk. A family in Nairobi folded pictures of their courtyard supper into a card for their aunt. They got the whole table into one envelope. I've never managed that, even with sandwiches."
+  },
+  {
+    "name": "MAIA",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Maia of Auckland had a word with Santa. Now she can call Grandpa in from the garden with one brass bell. Santa supplied the hook."
+  },
+  {
+    "name": "FAMILY",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "A family in Auckland would like to keep their names out of the paper. They've given us two seconds of their Christmas."
+  },
+  {
+    "name": "FAMILY_TAG",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "That was everybody getting home."
+  },
+  {
+    "name": "MAIA_CART",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Maia of Auckland has opened a post office on wheels. Her first customer was Grandpa. Her first employee was Santa."
+  },
+  {
+    "name": "STREETS",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Three Auckland streets filled a little cart with letters. Someone put a stamp on a biscuit. It arrived in excellent condition."
+  },
+  {
+    "name": "AIR_JUNE",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "June flew out to the upper deck of a Sydney ferry and gave her choir its first note. Santa was the connecting flight."
+  },
+  {
+    "name": "AIR_DECK",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "The deck crew cleared a landing spot for a flying motorbike. June made the concert. The crew took a bow in life jackets."
+  },
+  {
+    "name": "AIR_QUAY",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "The singers on Circular Quay brought a ferry back for June. First prize for volume goes to the chip shop."
+  },
+  {
+    "name": "AIR_FERRY",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "A Sydney ferry crew heard three notes from the quay, turned back for June and gave the choir a second opening night."
+  },
+  {
+    "name": "LETTER",
+    "voice": "bm_fable",
+    "rate": 1.0,
+    "words": "London, Santa. Private line from the roof."
+  },
+  {
+    "name": "LADDER",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Maia's cut your name out of the paper. Don't panic. She's stuck it on a little silver hook. She wants the last ten seconds of my show."
+  },
+  {
+    "name": "VISITOR",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "That family with the gate bell sent me a parcel. No names. I kept my word. Opened it on the roof and now the whole street's up."
+  },
+  {
+    "name": "PENSION",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Maia's sent your first pay packet. I told her you were management. She put another biscuit in."
+  },
+  {
+    "name": "STAMPS",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Those three streets made you a stamp. I asked for a sheet. They sent me an envelope that took both hands to lift."
+  },
+  {
+    "name": "TICKET",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "June's sent a ferry ticket. Just one. She wants to know who'll give the driver a lift home. I told her I'd arrange it."
+  },
+  {
+    "name": "JACKET",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "The deck crew want your measurements. I said I don't give those out. They asked if you're bigger than a lifeboat."
+  },
+  {
+    "name": "CHIPS",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "That chip shop on the quay has put a new item on the board. A portion of chips so big it takes a choir to finish it."
+  },
+  {
+    "name": "LOG",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "The ferry captain sent me a page from the ship's log. She's put the whole crew down for one more turn. Your name's in the margin."
+  },
+  {
+    "name": "SLOT",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "So I gave away your spot on the show. You can thank me later."
+  },
+  {
+    "name": "OFFER",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "I said yes. You weren't using those ten seconds for anything interesting."
+  },
+  {
+    "name": "LAST",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Grandma's Parcel Desk. One last delivery, for Santa."
+  },
+  {
+    "name": "NAME",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Maia writes, dear Santa, I've hung your name next to mine. Now the bell rings for you too. Thank you for putting the bell on the gate."
+  },
+  {
+    "name": "ANON",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "A family who shall remain nameless sent a little brass bell. They say, thank you for keeping Christmas ours. This one's for your front door."
+  },
+  {
+    "name": "WAGES",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "From Maia, your first week's wages. Two biscuits and a letter. Thank you for getting my post office rolling. Take Christmas Day off."
+  },
+  {
+    "name": "BAG",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Three streets in Auckland put your stamp on every envelope. Each one says, thanks for bringing the post. Now it's your turn to get some."
+  },
+  {
+    "name": "FARE",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "June writes, my ticket's for you. Sit by the window. We'll sing you all the way home. Thank you for saving my place."
+  },
+  {
+    "name": "LIFE",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Sydney's deck crew have made a life jacket in your size. They've sewn a note in the pocket. Thank you for bringing our first note back."
+  },
+  {
+    "name": "DINNER",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "From the singers on the quay, a parcel of hot chips and a note. Thank you for giving us a part. Come and sing with us again."
+  },
+  {
+    "name": "TURN",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "The captain's log reads, one extra turn of the harbour, in honour of Santa. Thank you for reminding us who we nearly left behind."
+  },
+  {
+    "name": "JOB",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "For the record, Santa did a good job tonight."
+  },
+  {
+    "name": "TOKYO_TRY",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "One correction from Tokyo. The claw machine did not win a toy Santa. It won the actual Santa, by his boot. Aki says he's keeping the photo."
+  },
+  {
+    "name": "TOKYO_PASS",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Aki's brother used Santa's coin for a turn at the claw machine. He left without the toy, but with a plan to make his own. First improvement. The boots come off."
+  },
+  {
+    "name": "PRIVATE",
+    "voice": "bm_fable",
+    "rate": 1.0,
+    "words": "We're off the air, Grandma. I'll tell him."
+  },
+  {
+    "name": "SQUARE",
+    "voice": "Sleigh Night Santa",
+    "rate": 1.0,
+    "words": "I heard that. So we’re square, then?"
+  },
+  {
+    "name": "CLAIM",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "I said you did a good job, Santa. I didn't say I'd dropped the claim."
+  },
+  {
+    "name": "SHORT",
+    "voice": "Mora",
+    "rate": 1.0,
+    "words": "Off the air, Santa. You gave away your headline. Best press you've had in years."
+  }
+]

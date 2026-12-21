@@ -1,0 +1,42 @@
+[package]
+name = "christmas-ride"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.95"
+publish = false
+
+[package.metadata.hearken]
+pack = true
+prepare = "tools/prepare.py"
+include = ["sounds", "open-audio", "voices", "notices", "PLAYER.md", "SOLUTIONS.md", "RETURNS.md", "REFERENCE.md", "help.md", "CREDITS.md", "BUILD.txt", "Start here.txt"]
+
+[features]
+default = ["kokoro", "recorded-motor", "recorded-landmarks", "agent-server"]
+recorded-landmarks = []
+recorded-motor = []
+agent-server = ["hearken/agent-server"]
+kokoro = ["hearken/voice-download"]
+seasonal-only = []
+packed-audio = []
+
+[dependencies]
+hearken = { git = "https://github.com/orinks-games/hearken", rev = "a654495c12a99784ec1b9f013c68be9cdaef77a5" }
+log = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+
+[target.'cfg(any(windows, target_os = "linux", target_os = "macos"))'.dependencies]
+sdl2-sys = "0.38"
+
+[dev-dependencies]
+hearken-l10n-tools = { git = "https://github.com/orinks-games/hearken", rev = "a654495c12a99784ec1b9f013c68be9cdaef77a5" }
+hearken-pack = { git = "https://github.com/orinks-games/hearken", rev = "a654495c12a99784ec1b9f013c68be9cdaef77a5" }
+sha2 = "0.10.9"
+tempfile = "3"
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+strip = true
