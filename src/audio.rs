@@ -169,10 +169,18 @@ pub fn clips() -> Box<dyn ClipSource> {
 
 #[cfg(any(feature = "packed-audio", ride_packed_audio))]
 pub fn clips() -> Box<dyn ClipSource> {
-    use hearken::audio::LooseClips;
-    match std::env::current_exe() {
-        Ok(exe) => Box::new(LooseClips::at(exe.with_file_name("open-audio"))),
-        Err(_) => Box::new(LooseClips::none()),
+    use hearken::audio::{game_dirs, LooseClips};
+    let dir = std::env::current_exe()
+        .ok()
+        .and_then(|exe| exe.parent().map(game_dirs))
+        .and_then(|dirs| {
+            dirs.into_iter()
+                .map(|dir| dir.join("open-audio"))
+                .find(|dir| dir.is_dir())
+        });
+    match dir {
+        Some(dir) => Box::new(LooseClips::at(dir)),
+        None => Box::new(LooseClips::none()),
     }
 }
 

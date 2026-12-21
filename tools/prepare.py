@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import platform
 import re
 import shutil
 import sys
@@ -151,7 +152,38 @@ def windows_runtime(bin_folder):
         copy(ort / 'lib' / name, bin_folder / name)
 
 
-def release(bin_folder):
+def arch_label(target_os):
+    machine = platform.machine().lower()
+    if target_os == 'windows':
+        return 'Windows x64'
+    if target_os == 'macos':
+        return 'macOS arm64' if machine in ('arm64', 'aarch64') else 'macOS x64'
+    if target_os == 'linux':
+        return 'Linux arm64' if machine in ('aarch64', 'arm64') else 'Linux x64'
+    raise ValueError(f'Unsupported Hearken target: {target_os}')
+
+
+def start_instructions(target_os):
+    if target_os == 'windows':
+        return 'Extract the whole ZIP and open christmas-ride.exe. Keep the included files together.'
+    if target_os == 'macos':
+        return "Extract the whole ZIP and open Santa's World Tour.app."
+    if target_os == 'linux':
+        return 'Extract the whole archive and run ./christmas-ride. Keep the included files together.'
+    raise ValueError(f'Unsupported Hearken target: {target_os}')
+
+
+def ort_notices(required):
+    if not required and not os.environ.get('ORT_LIB_LOCATION'):
+        return
+    ort = source('ORT_LIB_LOCATION')
+    for name in ('LICENSE', 'ThirdPartyNotices.txt'):
+        src = ort / name
+        if required or src.is_file():
+            copy(src, ROOT / 'notices' / 'onnxruntime' / name)
+
+
+def release(bin_folder, target_os):
     from package import collect_notices
 
     if source('CHRISTMAS_RIDE_BUILD_SNAPSHOT') != ROOT or (ROOT / '.git').exists():
@@ -182,34 +214,37 @@ def release(bin_folder):
     packages = metadata()
     version = next(package["version"] for package in packages if package["name"] == "christmas-ride")
     runtime(ROOT, packages)
-    windows_runtime(bin_folder)
+    if target_os == 'windows':
+        windows_runtime(bin_folder)
     collect_notices(ROOT, packages)
-    for name in ('LICENSE', 'ThirdPartyNotices.txt'):
-        copy(source('ORT_LIB_LOCATION') / name, ROOT / 'notices' / 'onnxruntime' / name)
+    ort_notices(required=(target_os == 'windows'))
     (ROOT / 'BUILD.txt').write_text(
-        f'Santa’s World Tour {version}\nWindows x64\n'
+        f'Santa’s World Tour {version}\n{arch_label(target_os)}\n'
         f'Source checkout {revision}\n'
         f'{expected} packed clips and six open field recordings.\n', encoding='utf-8',
     )
     (ROOT / 'Start here.txt').write_text(
         'Santa’s World Tour\n'
         'One night. A whole world to visit. And a sleigh with two wheels.\n\n'
-        'Extract the whole ZIP and open christmas-ride.exe. Keep the included files together.\n'
+        f'{start_instructions(target_os)}\n'
         'Choose New game to begin or Continue to resume. Help reads a line at a time.\n'
         'See PLAYER.md for controls and REFERENCE.md for more detail.\n'
         'Weather defaults to seasonal. Live weather is optional under Settings, then Journey.\n',
         encoding='utf-8',
     )
-    print(f'Prepared {expected} pack inputs and six open recordings for Hearken.')
+    print(f'Prepared {expected} pack inputs and six open recordings for Hearken ({target_os}).')
 
 
 def main():
     command, = sys.argv[1:]
     target = Path(os.environ.get('CARGO_TARGET_DIR', ROOT / 'target')).resolve() / 'release'
     if command == 'release':
-        if os.environ.get('HEARKEN_TARGET') != 'windows':
-            raise ValueError('This local production staging recipe supports Windows only.')
-        release(target)
+        target_os = os.environ.get('HEARKEN_TARGET')
+        if target_os not in ('windows', 'linux', 'macos'):
+            raise ValueError(
+                'This local production staging recipe supports windows, linux, and macos only.'
+            )
+        release(target, target_os)
     elif command == 'play' and os.environ.get('CHRISTMAS_RIDE_CAST_MASTERS'):
         performances(target)
         exchanges(target, required=False)

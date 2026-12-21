@@ -8,6 +8,8 @@ publish = false
 [package.metadata.hearken]
 pack = true
 prepare = "tools/prepare.py"
+app-name = "Santa's World Tour"
+bundle-id = "net.orinks.christmas-ride"
 include = ["sounds", "open-audio", "voices", "notices", "PLAYER.md", "SOLUTIONS.md", "RETURNS.md", "REFERENCE.md", "help.md", "CREDITS.md", "BUILD.txt", "Start here.txt"]
 
 [features]
