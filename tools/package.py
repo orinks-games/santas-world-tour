@@ -42,6 +42,15 @@ UPSTREAM = {
     "rustfst-1.3.1": "rustfst",
     "dasp_sample-0.11.0": "dasp",
     "defmt-parser-1.0.0": "defmt",
+    "block2-0.6.2": "objc2",
+    "dispatch2-0.3.1": "objc2",
+    "objc2-0.6.4": "objc2",
+    "objc2-audio-toolbox-0.3.2": "objc2",
+    "objc2-core-audio-0.3.2": "objc2",
+    "objc2-core-audio-types-0.3.2": "objc2",
+    "objc2-core-foundation-0.3.2": "objc2",
+    "objc2-encode-4.1.0": "objc2",
+    "objc2-foundation-0.3.2": "objc2",
 }
 
 
