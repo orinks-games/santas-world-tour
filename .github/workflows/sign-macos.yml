@@ -20,7 +20,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   sign-macos:
@@ -95,7 +95,7 @@ jobs:
           security create-keychain -p "$keychain_password" "$keychain"
           security set-keychain-settings -lut 21600 "$keychain"
           security unlock-keychain -p "$keychain_password" "$keychain"
-          echo "$MACOS_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/developer_id.p12"
+          printf '%s' "$MACOS_CERT_P12_BASE64" | tr -d '\r\n' | base64 --decode > "$RUNNER_TEMP/developer_id.p12"
           security import "$RUNNER_TEMP/developer_id.p12" -k "$keychain" \
             -P "$MACOS_CERT_PASSWORD" -T /usr/bin/codesign
           rm -f "$RUNNER_TEMP/developer_id.p12"
@@ -114,7 +114,7 @@ jobs:
             exit 1
           fi
           key_path="$RUNNER_TEMP/AuthKey_$ASC_KEY_ID.p8"
-          echo "$ASC_KEY_P8_BASE64" | base64 --decode > "$key_path"
+          printf '%s' "$ASC_KEY_P8_BASE64" | tr -d '\r\n' | base64 --decode > "$key_path"
           chmod 600 "$key_path"
           {
             echo "MACOS_SIGN_IDENTITY=$identity"
