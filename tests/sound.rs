@@ -1,7 +1,7 @@
 //! Check the same keyboard, mixer and save paths used by the playable game.
 mod support;
 
-use christmas_ride::{geography::WEATHER_CITIES, Book, City, Page, Ride, Title, World};
+use santas_world_tour::{geography::WEATHER_CITIES, Book, City, Page, Ride, Title, World};
 use hearken::{
     Bus, Headless,
     Key::{self, *},
@@ -158,7 +158,7 @@ fn radio_free_flight_landing_pause_restore_and_skip_have_the_same_result() {
 
 #[test]
 fn tasman_bell_can_be_answered_with_a_remapped_control_without_changing_the_trip() {
-    use christmas_ride::Control;
+    use santas_world_tour::Control;
     use hearken::Chord;
     let mut h = flight();
     h.app.ctx.bindings.set_chord(Control::Fly, Chord::plain(K));

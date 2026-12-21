@@ -19,7 +19,7 @@ pub fn key(arg: &str) -> hearken::Key {
     }
 }
 
-pub fn press(h: &mut hearken::Headless<christmas_ride::Ride>, arg: &str) {
+pub fn press(h: &mut hearken::Headless<santas_world_tour::Ride>, arg: &str) {
     if arg == "confirm" {
         h.press(hearken::Key::R);
         h.press(hearken::Key::Return);

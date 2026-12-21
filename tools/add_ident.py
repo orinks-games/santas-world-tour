@@ -15,8 +15,8 @@ import zipfile
 MASTER = "station/holiday_day_ident_breakfast_bells.wav"
 PIN = "9d83908aa1711ffb35390211e9357d599cd173b51c9640a4d7e2235c55b2800e"
 SIZE = 1_554_684
-WINDOWS = "christmas-ride-windows-x64"
-LINUX = "christmas-ride-linux-x64"
+WINDOWS = "santas-world-tour-windows-x64"
+LINUX = "santas-world-tour-linux-x64"
 
 
 def recording(path):

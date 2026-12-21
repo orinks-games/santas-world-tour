@@ -166,11 +166,11 @@ def arch_label(target_os):
 
 def start_instructions(target_os):
     if target_os == 'windows':
-        return 'Extract the whole ZIP and open christmas-ride.exe. Keep the included files together.'
+        return 'Extract the whole ZIP and open santas-world-tour.exe. Keep the included files together.'
     if target_os == 'macos':
         return "Extract the whole ZIP and open Santa's World Tour.app."
     if target_os == 'linux':
-        return 'Extract the whole archive and run ./christmas-ride. Keep the included files together.'
+        return 'Extract the whole archive and run ./santas-world-tour. Keep the included files together.'
     raise ValueError(f'Unsupported Hearken target: {target_os}')
 
 
@@ -225,7 +225,7 @@ def release(bin_folder, target_os):
     if len(packed) != expected or any(path.suffix not in ('.ogg', '.wav') for path in packed):
         raise ValueError(f'Expected {expected} approved clips in the Hearken staging directory.')
     packages = release_metadata()
-    version = next(package["version"] for package in packages if package["name"] == "christmas-ride")
+    version = next(package["version"] for package in packages if package["name"] == "santas-world-tour")
     runtime(ROOT, packages)
     if target_os == 'windows':
         windows_runtime(bin_folder)
@@ -276,4 +276,4 @@ if __name__ == '__main__':
     try:
         main()
     except (OSError, ValueError) as err:
-        raise SystemExit(f'Christmas Ride prepare: {err}') from None
+        raise SystemExit(f"Santa's World Tour prepare: {err}") from None

@@ -6,7 +6,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 #[cfg(feature = "kokoro")]
 mod cast {
-    use christmas_ride::voices::{script, Part};
+    use santas_world_tour::voices::{script, Part};
     use serde::Serialize;
     use std::{env, error::Error, fs, path::PathBuf};
 

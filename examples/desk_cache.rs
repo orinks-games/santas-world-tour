@@ -7,7 +7,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let folder = args.next().expect("raw WAV output folder");
     fs::create_dir_all(&folder)?;
     let mut engine = hearken::voice::Kokoro::load(&package)?;
-    let takes = christmas_ride::desk::takes();
+    let takes = santas_world_tour::desk::takes();
     for take in takes.iter().filter(|take| take.voice == "bm_fable") {
         let audio = engine.synthesize(take.words, take.voice, take.rate)?;
         fs::write(folder.join(format!("{}.wav", take.name)), audio.to_wav())?;

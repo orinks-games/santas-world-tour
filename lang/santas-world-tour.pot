@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: christmas-ride\n"
+"Project-Id-Version: santas-world-tour\n"
 "Report-Msgid-Bugs-To: "
 "https://github.com/orinks-games/santas-world-tour/issues\n"
 "MIME-Version: 1.0\n"

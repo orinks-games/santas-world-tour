@@ -1,7 +1,7 @@
 //! Exercise the same Hearken input, speech, mixing and graphics paths as the game.
 mod support;
 
-use christmas_ride::{voices, Control, Ride, Title, World};
+use santas_world_tour::{voices, Control, Ride, Title, World};
 use hearken::{
     visuals::Renderer,
     Bus, Chord, Headless,

@@ -2,6 +2,6 @@
 fn main() {
     println!(
         "{}",
-        serde_json::to_string_pretty(&christmas_ride::voices::script()).unwrap()
+        serde_json::to_string_pretty(&santas_world_tour::voices::script()).unwrap()
     );
 }

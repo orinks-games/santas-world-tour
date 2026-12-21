@@ -4,7 +4,7 @@ One night. A whole world to visit. And a sleigh with two wheels.
 
 ## Your first ride
 
-Extract the whole archive. On Windows, open **christmas-ride.exe**.
+Extract the whole archive. On Windows, open **santas-world-tour.exe**. On macOS, open **Santa’s World Tour.app**. On Linux, run `./santas-world-tour`.
 Start your screen reader first if you use one. The game works offline.
 
 Choose **New game**. Follow Pip’s instructions to make your first delivery.

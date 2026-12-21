@@ -1,7 +1,7 @@
 //! Render the real game mix with Kira's device-free backend. The platform
 //! screen reader has its own output, so it is not in this file.
 mod support;
-use christmas_ride::{Ride, Title, World};
+use santas_world_tour::{Ride, Title, World};
 use hearken::{Audio, Ctx, Game, Headless, KiraBackend, State};
 use std::{
     collections::VecDeque,

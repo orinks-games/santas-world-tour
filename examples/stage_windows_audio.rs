@@ -85,7 +85,7 @@ fn main() -> Result<(), Box<dyn Error>> {
 
     fs::create_dir(input.join("performances"))?;
     fs::create_dir(input.join("station"))?;
-    for part in christmas_ride::voices::script() {
+    for part in santas_world_tour::voices::script() {
         let path = cast.join(&part.file);
         let required = part.file.starts_with("santa-")
             || part.file.starts_with("grandma-")
@@ -106,10 +106,10 @@ fn main() -> Result<(), Box<dyn Error>> {
     fs::create_dir(input.join("performances/story"))?;
     let mut pickup_checksums: std::collections::BTreeMap<String, String> =
         serde_json::from_str(include_str!("story-pickup-checksums.json"))?;
-    for name in christmas_ride::voices::story_files() {
+    for name in santas_world_tour::voices::story_files() {
         let file = format!("story/{name}.wav");
         let wave = fs::read(cast.join(&file))?;
-        if !christmas_ride::voices::valid_story_wave(&wave) {
+        if !santas_world_tour::voices::valid_story_wave(&wave) {
             return Err(format!("Invalid story performance: {file}").into());
         }
         if let Some(expected) = pickup_checksums.remove(name) {
@@ -176,7 +176,7 @@ fn build(folder: &Path, features: &str, key: &[u8; 32]) -> io::Result<()> {
             "--offline",
             "--release",
             "--bin",
-            "christmas-ride",
+            "santas-world-tour",
             "--features",
             features,
         ])
@@ -188,8 +188,8 @@ fn build(folder: &Path, features: &str, key: &[u8; 32]) -> io::Result<()> {
     }
     let bin = Path::new(&target).join("release");
     fs::copy(
-        bin.join("christmas-ride.exe"),
-        folder.join("christmas-ride.exe"),
+        bin.join("santas-world-tour.exe"),
+        folder.join("santas-world-tour.exe"),
     )?;
     for name in ["SDL2.dll", "prism.dll"] {
         if bin.join(name).is_file() {

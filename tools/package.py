@@ -62,7 +62,7 @@ def collect_notices(root, packages):
     index = []
     for dep in packages:
         name = dep["name"]
-        if name == "christmas-ride":
+        if name == "santas-world-tour":
             continue
         ident = name + "-" + dep["version"]
         where = Path(dep["manifest_path"]).parent
@@ -105,7 +105,7 @@ def collect_notices(root, packages):
 
 
 def windows(root, build, args):
-    exe = "christmas-ride.exe"
+    exe = "santas-world-tour.exe"
     data = (build / exe).read_bytes()
     pe = struct.unpack_from("<I", data, 60)[0]
     if (data[:2] != b"MZ" or data[pe:pe+6] != b"PE\0\0\x64\x86"
@@ -132,14 +132,14 @@ def windows(root, build, args):
         for f in args.mingw_notices.iterdir():
             if f.is_file():
                 copy(f, root / "notices/MinGW" / f.name)
-    return ("Extract the whole directory, then open christmas-ride.exe.\n"
+    return ("Extract the whole directory, then open santas-world-tour.exe.\n"
             "Keep the DLLs and voices folder next to the executable.\n"
             "Requires 64-bit Windows 10 or 11 and the current Microsoft Visual C++\n"
             "x64 runtime. Download it from https://aka.ms/vs/17/release/vc_redist.x64.exe\n")
 
 
 def linux(root, build, args):
-    exe = "christmas-ride"
+    exe = "santas-world-tour"
     binary = build / exe
     if binary.read_bytes()[:5] != b"\x7fELF\x02":
         raise ValueError("Expected a 64-bit Linux binary")
@@ -156,7 +156,7 @@ set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 cd "$here"
 export LD_LIBRARY_PATH="$here/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-exec "$here/christmas-ride" "$@"
+exec "$here/santas-world-tour" "$@"
 """, encoding="utf-8")
     launch.chmod(0o755)
     result = subprocess.run(["ldd", str(root / exe)], check=True, capture_output=True, text=True,
@@ -170,9 +170,9 @@ exec "$here/christmas-ride" "$@"
 
 def package(args):
     build = args.build.resolve()
-    is_win = (build / "christmas-ride.exe").is_file()
+    is_win = (build / "santas-world-tour.exe").is_file()
     packages = metadata(args.target)
-    name = "christmas-ride-" + ("windows" if is_win else "linux") + "-x64"
+    name = "santas-world-tour-" + ("windows" if is_win else "linux") + "-x64"
     dist = args.output
     dist.mkdir(parents=True, exist_ok=True)
     try:

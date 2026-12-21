@@ -1,6 +1,6 @@
 mod support;
 
-use christmas_ride::{Book, City, Ride, Title, World};
+use santas_world_tour::{Book, City, Ride, Title, World};
 use hearken::{
     Headless,
     Key::{self, *},
