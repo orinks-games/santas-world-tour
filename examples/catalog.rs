@@ -4,7 +4,7 @@ use hearken_l10n_tools::{check, extract, Entry, Project};
 fn main() {
     let root = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     let mut entries = Vec::new();
-    for section in sections(christmas_ride::HELP) {
+    for section in sections(santas_world_tour::HELP) {
         for text in [section.title, section.body] {
             let mut entry = Entry::new(&text);
             entry.refs.push("help.md".into());
@@ -58,7 +58,7 @@ fn main() {
             entries.push(entry);
         }
     }
-    for city in christmas_ride::geography::WEATHER_CITIES {
+    for city in santas_world_tour::geography::WEATHER_CITIES {
         let story = city.again();
         for text in [
             city.name(),
@@ -71,7 +71,7 @@ fn main() {
             entries.push(Entry::new(text));
         }
     }
-    use christmas_ride::crossing::{Activity, Site::*, Tone::*};
+    use santas_world_tour::crossing::{Activity, Site::*, Tone::*};
     for site in [Lagoon, Theatre, Windows, Station, Studio, Polar] {
         for text in [site.name(), site.invitation(), Activity::new(site).title()] {
             entries.push(Entry::new(text));
@@ -83,27 +83,27 @@ fn main() {
         entries.push(Entry::new(tone.name()));
     }
     entries.extend(
-        christmas_ride::voices::script()
+        santas_world_tour::voices::script()
             .into_iter()
             .map(|part| Entry::new(part.text)),
     );
     let mut stems = Vec::new();
-    for take in christmas_ride::desk::takes() {
+    for take in santas_world_tour::desk::takes() {
         if take.name != "ID" {
             entries.push(Entry::new(take.words));
         }
         stems.push(take.name.into());
     }
-    for (id, text) in christmas_ride::voices::fixed_lines() {
+    for (id, text) in santas_world_tour::voices::fixed_lines() {
         stems.push(id);
         entries.push(Entry::new(&text));
     }
     let project = Project {
         lang_dir: root.join("lang"),
         root,
-        template_name: "christmas-ride.pot".into(),
+        template_name: "santas-world-tour.pot".into(),
         header: Project::header_for(
-            "christmas-ride",
+            "santas-world-tour",
             "https://github.com/orinks-games/santas-world-tour/issues",
         ),
         entries,

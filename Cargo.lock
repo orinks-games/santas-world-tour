@@ -329,22 +329,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "christmas-ride"
-version = "1.0.0"
-dependencies = [
- "hearken",
- "hearken-l10n-tools",
- "hearken-pack",
- "log",
- "sdl2-sys",
- "serde",
- "serde_json",
- "sha2 0.10.9",
- "tempfile",
- "ureq 2.12.1",
-]
-
-[[package]]
 name = "cipher"
 version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2485,6 +2469,22 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502"
 dependencies = [
  "winapi-util",
+]
+
+[[package]]
+name = "santas-world-tour"
+version = "1.0.0"
+dependencies = [
+ "hearken",
+ "hearken-l10n-tools",
+ "hearken-pack",
+ "log",
+ "sdl2-sys",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "tempfile",
+ "ureq 2.12.1",
 ]
 
 [[package]]

@@ -1,6 +1,6 @@
 //! Export representative read-only illustration fixtures for visual review.
 //! Use examples/walk for input through real gameplay and synchronized captions.
-use christmas_ride::{geography::WEATHER_CITIES, Page, Ride, Title, World};
+use santas_world_tour::{geography::WEATHER_CITIES, Page, Ride, Title, World};
 use hearken::{visuals::save_bmp, Headless, Key};
 use std::path::PathBuf;
 fn main() -> std::io::Result<()> {

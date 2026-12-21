@@ -5,5 +5,5 @@ fn main() {
     if std::env::var_os("CHRISTMAS_RIDE_TEST_SILENT").is_some() {
         hearken::audio::set_output_suspended(true);
     }
-    std::process::exit(christmas_ride::run());
+    std::process::exit(santas_world_tour::run());
 }

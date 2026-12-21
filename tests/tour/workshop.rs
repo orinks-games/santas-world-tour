@@ -1,7 +1,7 @@
 //! Exercise the actual screen stack. Replaying a delivery must never
 //! replace an unfinished one, even when the program closes on the toy.
 use super::*;
-use christmas_ride::{
+use santas_world_tour::{
     crossing::{Echo, Site, Tone},
     progress::Lamp,
     Control,

@@ -2,7 +2,7 @@
 //! cargo run --locked --release --example pip_cache -- voices/kokoro-en-q8 pip
 #[cfg(feature = "kokoro")]
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    use christmas_ride::voices::{fixed_lines, ROLES};
+    use santas_world_tour::voices::{fixed_lines, ROLES};
     let mut args = std::env::args_os().skip(1);
     let mut model =
         hearken::voice::Kokoro::load(std::path::Path::new(&args.next().expect("Kokoro package")))?;

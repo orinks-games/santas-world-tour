@@ -6,7 +6,7 @@ Santa’s sleigh has a broken axle, so the elves build him a flying motorbike. D
 
 ## Play on Windows
 
-[Download version 1.0.0 for Windows x64](https://github.com/orinks-games/santas-world-tour/releases/tag/v1.0.0). Extract the whole ZIP and run `christmas-ride.exe` inside the extracted folder.
+[Download version 1.0.0 for Windows x64](https://github.com/orinks-games/santas-world-tour/releases/tag/v1.0.0). Extract the whole ZIP and run `santas-world-tour.exe` inside the extracted folder.
 
 Press F1 for help. Choose New Game for a first tour or Continue for a saved trip. The [spoiler-free player guide](PLAYER.md) covers keyboard and controller controls, screen-reader output, captions, and braille. Seasonal weather works offline. Live weather is optional under Settings, then Journey. macOS and Linux builds are planned.
 

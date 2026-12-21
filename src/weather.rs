@@ -169,7 +169,7 @@ fn fetch(endpoint: &str) -> Option<Report> {
         .redirects(0)
         .build()
         .get(&url)
-        .set("User-Agent", "ChristmasRide/0.1 (noncommercial game)")
+        .set("User-Agent", "SantasWorldTour/1.0 (noncommercial game)")
         .call()
         .ok()?;
     let mut bytes = vec![];

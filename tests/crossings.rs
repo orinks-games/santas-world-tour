@@ -1,7 +1,7 @@
 //! End-to-end inputs including real pre-chart snapshots captured at ac7c447.
 mod support;
 
-use christmas_ride::{
+use santas_world_tour::{
     crossing::{Echo, Site, Tone},
     geography::{clock, date},
     Book, City, Control, Page, Ride, Title, World,
@@ -43,7 +43,7 @@ fn pad(h: &mut Game, steps: &[Pad]) {
         h.send(InputEvent::button_up(button));
     }
 }
-fn run(h: &Game) -> &christmas_ride::Run {
+fn run(h: &Game) -> &santas_world_tour::Run {
     &h.app.ctx.game.book.run
 }
 
@@ -257,7 +257,7 @@ fn mismatched_scene_never_overwrites_a_save() {
     h.frame(8.);
     keys(&mut h, &[Return, Return, Return, Return]);
     let mut book: Book = h.app.ctx.game.book.clone();
-    book.run.chart.activity = Some(christmas_ride::crossing::Activity::Tape { notes: vec![] });
+    book.run.chart.activity = Some(santas_world_tour::crossing::Activity::Tape { notes: vec![] });
     let data = serde_json::to_vec(&book).unwrap();
     let mut h = load(data.clone());
     assert!(h.app.ctx.game.save_failed);
@@ -348,7 +348,7 @@ fn memories_follow_the_choice_and_replay_without_repeating_the_reward() {
 }
 #[test]
 fn night_current_shelter_and_high_flight_follow_the_saved_sky() {
-    use christmas_ride::{crossing::Chart, radio::Kit, weather::Sky};
+    use santas_world_tour::{crossing::Chart, radio::Kit, weather::Sky};
     let mut h = Game::new(World::default(), Title::default());
     h.frame(0.);
     let ctx = &mut h.app.ctx;
@@ -402,7 +402,7 @@ fn night_current_shelter_and_high_flight_follow_the_saved_sky() {
 
 #[test]
 fn each_real_waypoint_is_beyond_the_call_and_has_a_local_clock() {
-    use christmas_ride::geography::WEATHER_CITIES;
+    use santas_world_tour::geography::WEATHER_CITIES;
     assert_eq!(clock(Site::Station.local(24 * 60)), "20:30");
     assert_eq!(date(Site::Station.local(24 * 60)), 24);
     assert_eq!(clock(Site::Lagoon.local(24 * 60)), "11:00");

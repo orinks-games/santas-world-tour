@@ -1,6 +1,6 @@
 //! End-to-end sequel, legacy and assistive-input journeys.
 use super::*;
-use christmas_ride::{
+use santas_world_tour::{
     season::{Bench, Job, Stamp},
     Control,
 };
@@ -431,7 +431,7 @@ fn audible_taps_follow_the_two_drums_and_are_safe_in_mono() {
     assert_eq!(h.phase(), Some("thanks"));
     assert_eq!(
         h.app.ctx.game.book.run.round.stamp(Vienna),
-        Some(Stamp::Roll(christmas_ride::season::Guide::Bell))
+        Some(Stamp::Roll(santas_world_tour::season::Guide::Bell))
     );
 }
 #[test]

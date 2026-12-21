@@ -1,6 +1,6 @@
 //! Walk every legal move in the authored stories, including *every* rig
 //! setting. No knowledge of the correct solution is needed to run this test.
-use christmas_ride::{
+use santas_world_tour::{
     adventure::{Adventure, Card, Direction, Task},
     geography::WEATHER_CITIES,
     City,
@@ -135,7 +135,7 @@ fn reject_impossible_histories_before_reconstructing_the_scene() {
 }
 
 use super::{choose, explore, reload, solve, Game, Install};
-use christmas_ride::{
+use santas_world_tour::{
     geography::CITIES, home::Opening, progress::Ending, Book, Control, Page, Title, World,
 };
 use hearken::{Bus, Chord, ControllerButton as Pad, InputEvent, Key};
@@ -508,7 +508,7 @@ fn an_interruption_keeps_the_tool_wrong_fit_and_help_in_sync() {
     assert!(words(&h).contains("Sea steps"));
     play_keys(&mut h, &[Return, Left, Return, Return, Return]);
     assert_eq!(h.phase(), Some("receipt"));
-    let c = Card::Harbour(christmas_ride::adventure::Model::Crane);
+    let c = Card::Harbour(santas_world_tour::adventure::Model::Crane);
     assert!(words(&h).contains(c.scene()));
     play_keys(&mut h, &[Return, Escape, Escape, Down, Down, Return]);
     assert_eq!(h.phase(), Some("postcard"));

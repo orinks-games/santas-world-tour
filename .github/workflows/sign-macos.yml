@@ -12,7 +12,7 @@ on:
         description: macOS ZIP asset filename to sign and notarize
         type: string
         required: false
-        default: "christmas-ride-1.0.0-macos-arm64.zip"
+        default: "santas-world-tour-1.0.0-macos-arm64.zip"
       check_only:
         description: Only check whether the macOS signing and notarization secrets are available
         type: boolean

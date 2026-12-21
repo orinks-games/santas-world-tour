@@ -49,9 +49,9 @@ To prepare a disposable release build tree:
 
 Run `hearken release` natively on the target operating system from the disposable export directory. `tools/prepare.py` handles `HEARKEN_TARGET` values `windows`, `linux`, and `macos`:
 
-- **Windows x64**: stages `SDL2.dll`, `onnxruntime.dll`, `onnxruntime_providers_shared.dll`, and ONNX Runtime notices, producing `dist/christmas-ride-<version>-windows-x64.zip`.
-- **Linux x64 / arm64**: relies on statically linked SDL2 and ONNX Runtime, producing `dist/christmas-ride-<version>-linux-<arch>.tar.gz`.
-- **macOS arm64 / x64**: relies on statically linked SDL2 and ONNX Runtime and packages `Santa's World Tour.app` inside `dist/christmas-ride-<version>-macos-<arch>.zip`. For Developer ID signing and notarization, set `MACOS_SIGN_IDENTITY` (and optionally `MACOS_SIGN_KEYCHAIN`) plus `MACOS_NOTARY_KEY_PATH`, `MACOS_NOTARY_KEY_ID`, and `MACOS_NOTARY_ISSUER_ID` before running `hearken release`.
+- **Windows x64**: stages `SDL2.dll`, `onnxruntime.dll`, `onnxruntime_providers_shared.dll`, and ONNX Runtime notices, producing `dist/santas-world-tour-<version>-windows-x64.zip`.
+- **Linux x64 / arm64**: relies on statically linked SDL2 and ONNX Runtime, producing `dist/santas-world-tour-<version>-linux-<arch>.tar.gz`.
+- **macOS arm64 / x64**: relies on statically linked SDL2 and ONNX Runtime and packages `Santa's World Tour.app` inside `dist/santas-world-tour-<version>-macos-<arch>.zip`. For Developer ID signing and notarization, set `MACOS_SIGN_IDENTITY` (and optionally `MACOS_SIGN_KEYCHAIN`) plus `MACOS_NOTARY_KEY_PATH`, `MACOS_NOTARY_KEY_ID`, and `MACOS_NOTARY_ISSUER_ID` before running `hearken release`.
 
 In all targets, `tools/prepare.py` validates every checksum-pinned input, keeps the six credited field recordings loose under `open-audio/`, and stages 809 approved clips for Hearken's encrypted `sounds.pak`. Launch media under `docs/` stays outside the shipped player. Delete the disposable export directory after archiving and verifying the package.
 

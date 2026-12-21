@@ -1,5 +1,5 @@
 [package]
-name = "christmas-ride"
+name = "santas-world-tour"
 version = "1.0.0"
 edition = "2021"
 rust-version = "1.95"
@@ -9,7 +9,7 @@ publish = false
 pack = true
 prepare = "tools/prepare.py"
 app-name = "Santa's World Tour"
-bundle-id = "net.orinks.christmas-ride"
+bundle-id = "net.orinks.santas-world-tour"
 include = ["sounds", "open-audio", "voices", "notices", "PLAYER.md", "SOLUTIONS.md", "RETURNS.md", "REFERENCE.md", "help.md", "CREDITS.md", "BUILD.txt", "Start here.txt"]
 
 [features]

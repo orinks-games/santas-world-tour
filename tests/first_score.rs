@@ -1,6 +1,6 @@
 //! A first trip uses real music commands. Important conversation and sound
 //! puzzles get their own space. A second test samples the selection in music.rs.
-use christmas_ride::{Ride, Title, World};
+use santas_world_tour::{Ride, Title, World};
 use hearken::{Bus, Headless, Key::*};
 
 #[test]

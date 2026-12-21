@@ -1,5 +1,5 @@
 use super::*;
-use christmas_ride::{
+use santas_world_tour::{
     crossing::{Echo, Tone},
     home::Opening,
     progress::Ending,
@@ -249,7 +249,7 @@ fn first_flight_can_be_skipped_on_a_later_trip() {
 
 #[test]
 fn tactile_workshop_directions_and_the_last_tape_preserve_the_journey() {
-    use christmas_ride::progress::Lamp;
+    use santas_world_tour::progress::Lamp;
     use hearken::speech::{
         fakes::{FakeRegistry, FakeVoice},
         Speech, VoiceFeatures,
@@ -313,7 +313,7 @@ fn tactile_workshop_directions_and_the_last_tape_preserve_the_journey() {
 
 #[test]
 fn damaged_or_unearned_workshop_choices_protect_the_whole_file() {
-    use christmas_ride::progress::Lamp;
+    use santas_world_tour::progress::Lamp;
     use hearken::Game as _;
     let mut h = before_gate(false, false, false);
     crate::support::key(&mut h, Return);

@@ -19,7 +19,7 @@ fn gui_in_debug_and_release() {
     let main = include_str!("../src/main.rs");
     assert!(main.contains(r#"#![cfg_attr(windows, windows_subsystem = "windows")]"#));
     let exe = std::env::var_os("RIDE_TEST_PE")
-        .or_else(|| cfg!(windows).then(|| env!("CARGO_BIN_EXE_christmas-ride").into()));
+        .or_else(|| cfg!(windows).then(|| env!("CARGO_BIN_EXE_santas-world-tour").into()));
     if let Some(path) = exe {
         let bytes = std::fs::read(path).unwrap();
         assert_eq!(

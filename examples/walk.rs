@@ -1,6 +1,6 @@
 //! Pass keys, seconds (e.g. +5.5), --contrast, --still, --text=100..200
 //! and optional BMP filenames in order. Only the temporary player is affected.
-use christmas_ride::{Ride, Title, World};
+use santas_world_tour::{Ride, Title, World};
 mod support;
 use hearken::Headless;
 use std::{fs::OpenOptions, io::Write};

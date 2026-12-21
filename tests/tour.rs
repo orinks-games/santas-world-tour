@@ -1,6 +1,6 @@
 mod support;
 
-use christmas_ride::{geography::CITIES, Book, City, Page, Ride, Run, Title, World};
+use santas_world_tour::{geography::CITIES, Book, City, Page, Ride, Run, Title, World};
 use hearken::{Ctx, Headless, Key::*, State};
 
 type Game = Headless<Ride>;
@@ -118,8 +118,8 @@ fn nairobi_reflects_the_powered_lamp_at_night_and_by_day() {
     }
 }
 
-fn return_steps(run: &christmas_ride::Run) -> &'static [usize] {
-    use christmas_ride::season::Guide;
+fn return_steps(run: &santas_world_tour::Run) -> &'static [usize] {
+    use santas_world_tour::season::Guide;
     use City::*;
     let guide = run.round.guide();
     let city = run.at;
@@ -247,7 +247,7 @@ fn trip(h: &mut Game, route: &[City], thorough: bool, kit: usize, response: usiz
 }
 
 fn explore(h: &mut Game, thorough: bool, second: bool) {
-    use christmas_ride::crossing::Site::*;
+    use santas_world_tour::crossing::Site::*;
     let site = h.app.ctx.game.book.run.chart.via.unwrap();
     let n = h.app.ctx.game.book.run.samples().len();
     let choices: &[usize] = match (site, second) {
@@ -328,7 +328,7 @@ fn itinerary(
     response: usize,
     scenic: bool,
 ) {
-    use christmas_ride::crossing::Site::*;
+    use santas_world_tour::crossing::Site::*;
     let stops = if scenic {
         &[Lagoon, Theatre, Windows, Station, Studio][..]
     } else {
@@ -343,7 +343,7 @@ fn plan_trip(
     thorough: bool,
     kit: usize,
     response: usize,
-    stops: &[christmas_ride::crossing::Site],
+    stops: &[santas_world_tour::crossing::Site],
 ) {
     use Page::*;
     let completed = h.app.ctx.game.book.chapters;
@@ -375,8 +375,8 @@ fn plan_trip(
         match r.page {
             Parked => panic!("unexpected return to title"),
             End => break,
-            Press if matches!(r.desk, Some(christmas_ride::desk::Desk::Update(_))) => {
-                use christmas_ride::desk::{Desk, Update};
+            Press if matches!(r.desk, Some(santas_world_tour::desk::Desk::Update(_))) => {
+                use santas_world_tour::desk::{Desk, Update};
                 let Some(Desk::Update(byline)) = r.desk else { unreachable!() };
                 let prior_delivery = r.round.stamp(r.at).is_some();
                 let expected = match (r.at, prior_delivery) {
@@ -481,7 +481,7 @@ fn plan_trip(
 
 #[test]
 fn southern_returns_and_both_polar_dispatches_survive_reload() {
-    use christmas_ride::crossing::Site::Polar;
+    use santas_world_tour::crossing::Site::Polar;
     use City::*;
     let route = [
         Auckland,
@@ -518,7 +518,7 @@ fn southern_returns_and_both_polar_dispatches_survive_reload() {
 
 #[test]
 fn southern_aerial_choice_changes_the_ending_with_or_without_a_recording() {
-    use christmas_ride::{crossing::Site::Polar, progress::Ending, radio::Call};
+    use santas_world_tour::{crossing::Site::Polar, progress::Ending, radio::Call};
     use City::*;
     let route = [Auckland, Sydney, Tokyo, Nairobi, CapeTown, Rio, BuenosAires, Honolulu];
     for (answer, stops, ending) in [
@@ -540,7 +540,7 @@ fn southern_aerial_choice_changes_the_ending_with_or_without_a_recording() {
 
 #[test]
 fn itinerary_counts_include_direct_and_scenic_plans_before_and_after_unlock() {
-    use christmas_ride::crossing::Site;
+    use santas_world_tour::crossing::Site;
     for (aurora, city_count, plan_count) in [(false, 42, 600), (true, 78, 1752)] {
         let mut routes = vec![];
         paths(vec![City::Auckland], aurora, &mut routes);
@@ -609,7 +609,7 @@ fn corrupt_or_inconsistent_save_is_protected() {
 
 #[test]
 fn three_endings_unlocks_and_collections_survive_new_games() {
-    use christmas_ride::{
+    use santas_world_tour::{
         progress::{Badge, Ending},
         radio::{Call, Kit},
     };
@@ -721,7 +721,7 @@ fn braille_only_routes_a_whole_tour_without_spoken_leaks() {
 
 #[test]
 fn all_five_stops_reload_and_the_latest_tape_replaces_the_old_one() {
-    use christmas_ride::crossing::{Echo, Tone::*};
+    use santas_world_tour::crossing::{Echo, Tone::*};
     let mut h = Game::new(World::default(), Title::default());
     h.app.ctx.game.book.album.runners = true;
     let mut route = CITIES.to_vec();
@@ -799,7 +799,7 @@ fn detours_rejoin_every_route_with_correct_utc_and_distance() {
     for (index, mut route) in routes.into_iter().enumerate() {
         let mut h = Game::new(World::default(), Title::default());
         if route.contains(&City::Nairobi) {
-            use christmas_ride::crossing::Site::{Lagoon, Polar};
+            use santas_world_tour::crossing::Site::{Lagoon, Polar};
             plan_trip(&mut h, &route, false, index % 2, 0, &[Lagoon, Polar]);
             assert_eq!(h.app.ctx.game.book.run.echoes.len(), 2);
             continue;
@@ -814,7 +814,7 @@ fn detours_rejoin_every_route_with_correct_utc_and_distance() {
 }
 #[test]
 fn a_late_first_stop_still_has_real_material_to_play_with() {
-    use christmas_ride::crossing::{Echo::*, Site::*, Tone::*};
+    use santas_world_tour::crossing::{Echo::*, Site::*, Tone::*};
     let mut h = Game::new(World::default(), Title::default());
     plan_trip(&mut h, &CITIES, false, 1, 0, &[Studio]);
     assert_eq!(h.app.ctx.game.book.run.echoes, [Song([Bell, Water, Bell])]);

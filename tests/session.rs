@@ -1,5 +1,5 @@
 //! Save and confirmation boundaries exercised through actual game input.
-use christmas_ride::{desk::Desk, Book, Control, Ride, Title, World};
+use santas_world_tour::{desk::Desk, Book, Control, Ride, Title, World};
 use hearken::{
     Chord, ControllerButton as Pad, Ctx, Game as _, Headless, InputEvent, Key::*, State,
 };
@@ -193,7 +193,7 @@ fn help_reads_one_line_and_restores_title_focus() {
 #[test]
 fn journal_categories_report_counts_and_remember_the_open_page() {
     let mut world = World::default();
-    world.book.cards = vec![christmas_ride::City::Auckland, christmas_ride::City::Sydney];
+    world.book.cards = vec![santas_world_tour::City::Auckland, santas_world_tour::City::Sydney];
     let mut h = Game::new(world, Title::default());
     row(&mut h, "Travel journal");
     h.press(S);
@@ -212,7 +212,7 @@ fn journal_categories_report_counts_and_remember_the_open_page() {
 
 #[test]
 fn asian_fork_names_the_immediate_choices_without_revealing_reconnections() {
-    use christmas_ride::{City, Page};
+    use santas_world_tour::{City, Page};
     for compass in [false, true] {
         let mut world = World::default();
         world.book.start(false);

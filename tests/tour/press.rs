@@ -1,7 +1,7 @@
 //! No detours or recorder required. Follow every lead through the player's
 //! actual controls, including a chapter which becomes a tour.
 use super::*;
-use christmas_ride::{
+use santas_world_tour::{
     desk::{Byline, Desk, Lead, Update},
     Control,
 };

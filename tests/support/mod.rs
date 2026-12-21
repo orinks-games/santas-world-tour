@@ -1,6 +1,6 @@
 //! Existing playthroughs confirm their intended answers explicitly.
 //! Guard regression tests send raw inputs instead.
-use christmas_ride::{Control, Ride, World};
+use santas_world_tour::{Control, Ride, World};
 use hearken::{ControllerButton, Headless, InputEvent, Key};
 
 #[allow(dead_code)]
