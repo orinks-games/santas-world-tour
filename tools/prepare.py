@@ -6,6 +6,7 @@ from pathlib import Path
 import platform
 import re
 import shutil
+import subprocess
 import sys
 
 from add_ident import MASTER, digest, recording
@@ -187,6 +188,14 @@ def ort_notices(target_os):
         copy(ort / name, ROOT / 'notices' / 'onnxruntime' / name)
 
 
+def release_metadata():
+    try:
+        return metadata()
+    except subprocess.CalledProcessError:
+        subprocess.check_call(['cargo', 'fetch', '--locked'], cwd=ROOT)
+        return metadata()
+
+
 def release(bin_folder, target_os):
     from package import collect_notices
 
@@ -215,7 +224,7 @@ def release(bin_folder, target_os):
     expected = 674 + expansion_clips + parcel_clips
     if len(packed) != expected or any(path.suffix not in ('.ogg', '.wav') for path in packed):
         raise ValueError(f'Expected {expected} approved clips in the Hearken staging directory.')
-    packages = metadata()
+    packages = release_metadata()
     version = next(package["version"] for package in packages if package["name"] == "christmas-ride")
     runtime(ROOT, packages)
     if target_os == 'windows':
