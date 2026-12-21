@@ -42,7 +42,8 @@ To prepare a disposable release build tree:
 | `CHRISTMAS_RIDE_REGIONAL_CAST` | Regional replacement takes with `checksums.json` |
 | `CHRISTMAS_RIDE_VOICE_DIR` | Parent folder of the approved `kokoro-en-q8` voice pack |
 | `CHRISTMAS_RIDE_SDL2_DLL` | x64 SDL2 runtime DLL (Windows only) |
-| `ORT_LIB_LOCATION` | ONNX Runtime root with `lib` and notices (required on Windows; optional notices source on Linux and macOS) |
+| `ORT_LIB_LOCATION` | ONNX Runtime root with `lib` and notices (Windows only; leave unset on Linux and macOS static builds) |
+| `CHRISTMAS_RIDE_ORT_NOTICES` | Folder with ONNX Runtime `LICENSE` and `ThirdPartyNotices.txt` (Linux and macOS) |
 
 ## Official player packaging
 

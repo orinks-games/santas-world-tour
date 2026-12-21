@@ -173,14 +173,18 @@ def start_instructions(target_os):
     raise ValueError(f'Unsupported Hearken target: {target_os}')
 
 
-def ort_notices(required):
-    if not required and not os.environ.get('ORT_LIB_LOCATION'):
-        return
-    ort = source('ORT_LIB_LOCATION')
+def ort_notices(target_os):
+    if target_os == 'windows':
+        ort = source('ORT_LIB_LOCATION')
+    else:
+        if os.environ.get('ORT_LIB_LOCATION'):
+            raise ValueError(
+                'Unset ORT_LIB_LOCATION on Linux and macOS static builds; '
+                'set CHRISTMAS_RIDE_ORT_NOTICES for ONNX Runtime notices.'
+            )
+        ort = source('CHRISTMAS_RIDE_ORT_NOTICES')
     for name in ('LICENSE', 'ThirdPartyNotices.txt'):
-        src = ort / name
-        if required or src.is_file():
-            copy(src, ROOT / 'notices' / 'onnxruntime' / name)
+        copy(ort / name, ROOT / 'notices' / 'onnxruntime' / name)
 
 
 def release(bin_folder, target_os):
@@ -217,7 +221,7 @@ def release(bin_folder, target_os):
     if target_os == 'windows':
         windows_runtime(bin_folder)
     collect_notices(ROOT, packages)
-    ort_notices(required=(target_os == 'windows'))
+    ort_notices(target_os)
     (ROOT / 'BUILD.txt').write_text(
         f'Santa’s World Tour {version}\n{arch_label(target_os)}\n'
         f'Source checkout {revision}\n'
