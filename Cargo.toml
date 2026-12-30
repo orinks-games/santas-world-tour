@@ -20,9 +20,10 @@ agent-server = ["hearken/agent-server"]
 kokoro = ["hearken/voice-download"]
 seasonal-only = []
 packed-audio = []
+stub-audio = []
 
 [dependencies]
-hearken = { git = "https://github.com/orinks-games/hearken", rev = "a654495c12a99784ec1b9f013c68be9cdaef77a5" }
+hearken = { git = "https://github.com/orinks-games/hearken", rev = "6dd872c124ca99177f6e12385e46c6f1a1bcc8e8" }
 log = "0.4"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["float_roundtrip"] }
@@ -32,8 +33,8 @@ ureq = { version = "2.12", default-features = false, features = ["tls"] }
 sdl2-sys = "0.38"
 
 [dev-dependencies]
-hearken-l10n-tools = { git = "https://github.com/orinks-games/hearken", rev = "a654495c12a99784ec1b9f013c68be9cdaef77a5" }
-hearken-pack = { git = "https://github.com/orinks-games/hearken", rev = "a654495c12a99784ec1b9f013c68be9cdaef77a5" }
+hearken-l10n-tools = { git = "https://github.com/orinks-games/hearken", rev = "6dd872c124ca99177f6e12385e46c6f1a1bcc8e8" }
+hearken-pack = { git = "https://github.com/orinks-games/hearken", rev = "6dd872c124ca99177f6e12385e46c6f1a1bcc8e8" }
 sha2 = "0.10.9"
 tempfile = "3"
 

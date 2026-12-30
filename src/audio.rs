@@ -17,13 +17,13 @@ use crate::{
     weather::{Sky, Weather},
     City, Page, Ride,
 };
-#[cfg(not(any(feature = "packed-audio", ride_packed_audio)))]
+#[cfg(not(any(feature = "packed-audio", feature = "stub-audio", ride_packed_audio)))]
 use hearken::MemoryClips;
 use hearken::{audio::Start, Audio, Bus, ClipSource, Ctx, Sound, Vec3};
 
 pub const BIKE: Bus = Bus("motorbike");
 
-#[cfg(not(any(feature = "packed-audio", ride_packed_audio)))]
+#[cfg(not(any(feature = "packed-audio", feature = "stub-audio", ride_packed_audio)))]
 pub fn clips() -> Box<dyn ClipSource> {
     macro_rules! bank {
         ($($name:literal),*) => {
@@ -165,6 +165,20 @@ pub fn clips() -> Box<dyn ClipSource> {
         .with("jet", &include_bytes!("../sounds/jet.ogg")[..])
         .with("cicadas", &include_bytes!("../sounds/cicadas.ogg")[..]);
     Box::new(clips)
+}
+
+#[cfg(all(
+    feature = "stub-audio",
+    not(any(feature = "packed-audio", ride_packed_audio))
+))]
+pub fn clips() -> Box<dyn ClipSource> {
+    use hearken::audio::LooseClips;
+    let dir = std::path::Path::new("sounds");
+    if dir.is_dir() {
+        Box::new(LooseClips::at(dir))
+    } else {
+        Box::new(LooseClips::none())
+    }
 }
 
 #[cfg(any(feature = "packed-audio", ride_packed_audio))]
