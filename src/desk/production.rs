@@ -85,7 +85,7 @@ pub(crate) fn master(root: &Path) -> Option<Arc<[u8]>> {
     (bytes.len() <= 1_800_000 && pcm(&bytes)).then(|| Arc::from(bytes))
 }
 
-#[cfg(not(feature = "stub-audio"))]
+#[cfg(any(feature = "kokoro", not(feature = "stub-audio")))]
 fn effect(key: &str) -> Option<&'static [u8]> {
     macro_rules! effects {
         ($($name:literal),*)=>{match key {
@@ -96,7 +96,7 @@ fn effect(key: &str) -> Option<&'static [u8]> {
     effects!("private", "brake", "off", "gate", "letter", "choir", "theme")
 }
 
-#[cfg(feature = "stub-audio")]
+#[cfg(all(feature = "stub-audio", not(feature = "kokoro")))]
 fn effect(_key: &str) -> Option<&'static [u8]> {
     None
 }
