@@ -1,20 +1,26 @@
 # Builds Windows, macOS, and Linux packages via Hearken's reusable desktop
-# release workflow. Run manually once the private overlay deploy key and audio
-# asset environment are configured; keeps archives as workflow artifacts unless
-# publish_release is explicitly enabled (draft release only).
+# release workflow and uploads them as workflow artifacts.
+#
+# tools/prepare.py expects a disposable git archive snapshot plus the private
+# audio and runtime paths configured via environment variables (extra_env).
 name: Release
 
 on:
   workflow_dispatch:
     inputs:
-      publish_release:
-        description: Attach archives to a draft GitHub Release for this ref
-        type: boolean
+      overlay_ref:
+        description: Optional commit SHA or tag of santas-midnight-ride to check out into secrets/
+        type: string
         required: false
-        default: false
+        default: ""
+      extra_env:
+        description: Optional newline-separated KEY=VALUE env vars for tools/prepare.py
+        type: string
+        required: false
+        default: ""
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   release:
@@ -22,10 +28,11 @@ jobs:
     with:
       hearken-rev: 652ea167c8ace0c3821d8214572ed9d249ca1e16
       artifact-prefix: santas-world-tour
-      release-name: Santa's World Tour ${{ github.ref_name }}
       working-directory: _release-snapshot
-      overlay-repo: orinks-games/santas-midnight-ride
+      overlay-repo: ${{ inputs.overlay_ref != '' && 'orinks-games/santas-midnight-ride' || '' }}
+      overlay-ref: ${{ inputs.overlay_ref }}
       overlay-path: secrets
+      extra-env: ${{ inputs.extra_env }}
       save-cache: false
       prepare-command: |
         set -euo pipefail
@@ -38,30 +45,7 @@ jobs:
           echo "CHRISTMAS_RIDE_BUILD_SNAPSHOT=$snapshot"
           echo "CHRISTMAS_RIDE_SOURCE_REVISION=$rev"
         } >> "$GITHUB_ENV"
-        if [ -f secrets/ci-env.sh ]; then
-          bash secrets/ci-env.sh >> "$GITHUB_ENV"
-        fi
-        missing=()
-        for var in \
-          CHRISTMAS_RIDE_CAST_MASTERS \
-          CHRISTMAS_RIDE_STORY_PICKUPS \
-          CHRISTMAS_RIDE_STATION_MASTER \
-          CHRISTMAS_RIDE_EXCHANGE_MASTERS \
-          CHRISTMAS_RIDE_PARCEL_UPDATES \
-          CHRISTMAS_RIDE_LAST_CALL_MASTER \
-          CHRISTMAS_RIDE_REGIONAL_CAST \
-          CHRISTMAS_RIDE_VOICE_DIR; do
-          if ! grep -q "^${var}=" "$GITHUB_ENV" && [ -z "${!var:-}" ]; then
-            missing+=("$var")
-          fi
-        done
-        if [ "${#missing[@]}" -gt 0 ]; then
-          echo "::error::Missing required private audio env vars for tools/prepare.py: ${missing[*]} (provision via secrets/ci-env.sh in the private overlay)."
-          exit 1
-        fi
-      changelog-path: ""
-      draft-release: true
-      publish-release: ${{ inputs.publish_release }}
+      publish-release: false
       keychain-name: santas-world-tour-signing.keychain-db
     secrets:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
