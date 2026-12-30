@@ -1,0 +1,31 @@
+# Builds Windows, macOS, and Linux packages via Hearken's reusable desktop
+# release workflow. A manual run uploads workflow artifacts; a pushed v* tag
+# attaches the archives to a draft GitHub Release for review.
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    uses: orinks-games/hearken/.github/workflows/release-desktop.yml@652ea167c8ace0c3821d8214572ed9d249ca1e16
+    with:
+      hearken-rev: 652ea167c8ace0c3821d8214572ed9d249ca1e16
+      artifact-prefix: santas-world-tour
+      release-name: Santa's World Tour ${{ github.ref_name }}
+      changelog-path: ""
+      draft-release: true
+      publish-release: ${{ startsWith(github.ref, 'refs/tags/v') }}
+      keychain-name: santas-world-tour-signing.keychain-db
+    secrets:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      MACOS_CERT_P12_BASE64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+      MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
