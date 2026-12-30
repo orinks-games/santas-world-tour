@@ -1,0 +1,57 @@
+# Builds Windows, macOS, and Linux packages via Hearken's reusable desktop
+# release workflow and uploads them as workflow artifacts.
+#
+# tools/prepare.py expects a disposable git archive snapshot plus the private
+# audio and runtime paths configured via environment variables (extra_env).
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      overlay_ref:
+        description: Optional commit SHA or tag of santas-midnight-ride to check out into secrets/
+        type: string
+        required: false
+        default: ""
+      extra_env:
+        description: Optional newline-separated KEY=VALUE env vars for tools/prepare.py
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    uses: orinks-games/hearken/.github/workflows/release-desktop.yml@652ea167c8ace0c3821d8214572ed9d249ca1e16
+    with:
+      hearken-rev: 652ea167c8ace0c3821d8214572ed9d249ca1e16
+      artifact-prefix: santas-world-tour
+      working-directory: _release-snapshot
+      overlay-repo: ${{ inputs.overlay_ref != '' && 'orinks-games/santas-midnight-ride' || '' }}
+      overlay-ref: ${{ inputs.overlay_ref }}
+      overlay-path: secrets
+      extra-env: ${{ inputs.extra_env }}
+      save-cache: false
+      prepare-command: |
+        set -euo pipefail
+        rm -rf _release-snapshot
+        mkdir -p _release-snapshot
+        git archive HEAD | tar -x -C _release-snapshot
+        snapshot="$(cd _release-snapshot && pwd)"
+        rev="$(git rev-parse HEAD)"
+        {
+          echo "CHRISTMAS_RIDE_BUILD_SNAPSHOT=$snapshot"
+          echo "CHRISTMAS_RIDE_SOURCE_REVISION=$rev"
+        } >> "$GITHUB_ENV"
+      publish-release: false
+      keychain-name: santas-world-tour-signing.keychain-db
+    secrets:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      MACOS_CERT_P12_BASE64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+      MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+      OVERLAY_DEPLOY_KEY: ${{ secrets.SANTAS_MIDNIGHT_RIDE_DEPLOY_KEY }}
